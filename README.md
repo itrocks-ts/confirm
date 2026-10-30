@@ -159,13 +159,15 @@ integrate the confirmation token in a custom flow or template.
   - `string`: an opaque confirmation token to be sent back by the client on
     confirmation.
 
-#### `html(request: Request<T>, message: string): Promise<HtmlResponse>`
+#### `html(request: Request<T>, message: string, action = request.action, target?): Promise<HtmlResponse>`
 
 Builds and returns an `HtmlResponse` containing a standard confirmation page.
 
 - **Parameters**
   - `request`: the current `Request<T>`. It will be cloned and stored in the
     session until the user confirms.
+  - `action`: optional action name for the heading and confirmation icon; defaults to `request.action`.
+  - `target`: optional response target; defaults to the target supplied by `xtarget` request headers.
   - `message`: the confirmation message to display. A single line break (`\n`)
     is converted to an HTML line break for convenience.
 - **Returns**

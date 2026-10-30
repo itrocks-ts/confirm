@@ -32,15 +32,20 @@ export class Confirm<T extends object = object> extends Action<T>
 		return hash
 	}
 
-	html(request: Request<T>, message: string)
+	html(
+		request: Request<T>,
+		message: string,
+		action = request.action,
+		target = JSON.parse(request.request.headers['xhr-info'] ?? '{}').target
+	)
 	{
 		return this.htmlTemplateResponse(
 			{
-				action:  request.action,
+				action,
 				hash:    this.generateConfirmHash(request),
 				message: message.replace('\n', '<br>\n\t\t\t'),
 				path:    request.request.path,
-				target:  JSON.parse(request.request.headers['xhr-info'] ?? '{}').target,
+				target,
 				type:    request.type
 			},
 			request,
