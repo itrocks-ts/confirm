@@ -7,16 +7,20 @@ export class Confirm<T extends object = object> extends Action<T>
 
 	confirmed(request: Request<T>): Request<T> | undefined
 	{
-		const data             = request.request.data
-		const session          = request.request.session
-		const confirm          = data.confirm as string
-		const confirmedRequest = confirm ? session.confirm[confirm] : undefined
-		if (!confirmedRequest) return
+		const data    = request.request.data
+		const session = request.request.session
+		const token   = data.confirm
+		if (typeof token !== 'string' || !session.confirm || !Object.hasOwn(session.confirm, token)) return
 
-		delete session.confirm[confirm]
-		confirmedRequest.request.raw     = request.request.raw
-		confirmedRequest.request.session = session
-		return confirmedRequest
+		const saved = session.confirm[token]
+		delete session.confirm[token]
+		// File-backed sessions restore plain objects, so recover both request prototypes.
+		return Object.assign(Object.create(Object.getPrototypeOf(request)), saved, {
+			request: Object.assign(Object.create(Object.getPrototypeOf(request.request)), saved.request, {
+				raw: request.request.raw,
+				session
+			})
+		})
 	}
 
 	generateConfirmHash(request: Request<T>)
