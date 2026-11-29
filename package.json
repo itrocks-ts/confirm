@@ -14,6 +14,7 @@
 	"description": "Seamlessly adds a user confirmation step before executing an action",
 	"devDependencies": {
 		"@types/node": "^24.0",
+		"sass": "^1.95",
 		"typescript": "^7.0"
 	},
 	"engines": {
@@ -25,6 +26,7 @@
 		"LICENSE",
 		"README.md",
 		"cjs",
+		"css",
 		"!*.map"
 	],
 	"keywords": [
@@ -48,7 +50,8 @@
 		"url": "git+https://github.com/itrocks-ts/confirm.git"
 	},
 	"scripts": {
-		"build": "tsc && node -e \"const fs=require('node:fs'),path=require('node:path');for(const file of fs.readdirSync('src'))if(file.endsWith('.html'))fs.copyFileSync(path.join('src',file),path.join('cjs',file))\""
+		"build": "tsc && node -e \"const fs=require('node:fs'),path=require('node:path');for(const file of fs.readdirSync('src'))if(file.endsWith('.html'))fs.copyFileSync(path.join('src',file),path.join('cjs',file))\" && npm run build:css",
+		"build:css": "sass --no-source-map src/action.scss css/action.css && node -e \"require('node:fs').copyFileSync('src/confirm.svg', 'css/confirm.svg')\""
 	},
-	"version": "0.3.1"
+	"version": "0.3.2"
 }
